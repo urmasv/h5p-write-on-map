@@ -1,4 +1,4 @@
-# H5P.WriteOnMap 1.0.6
+# H5P.WriteOnMap
 
 [English](#english) · [Eesti](#eesti)
 
