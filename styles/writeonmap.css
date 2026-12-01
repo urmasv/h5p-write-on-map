@@ -1,0 +1,616 @@
+.h5p-writeonmap {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1b2a38;
+}
+.h5p-writeonmap .wom-root {
+  padding: 0.6em;
+  position: relative;
+}
+.h5p-writeonmap .wom-description {
+  margin-bottom: 0.5em;
+  font-size: 1.25em;
+  font-weight: 600;
+}
+.h5p-writeonmap .wom-empty {
+  padding: 2em 1em;
+  text-align: center;
+  color: #6b7785;
+  font-style: italic;
+}
+.h5p-writeonmap .wom-chips {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 0 0 0.35em;
+}
+.h5p-writeonmap .wom-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.35em;
+}
+.h5p-writeonmap .wom-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1.2;
+  border: 1px solid #b8c5d1;
+  border-radius: 0.7em 0.7em 0 0;
+  background: #e8eef5;
+  padding: 0.55em 0.85em;
+  gap: 0.45em;
+  font-size: 1em;
+  cursor: pointer;
+  color: #4a5a68;
+}
+.h5p-writeonmap .wom-chip-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: #1f6fb5;
+  color: #fff;
+  font-size: 0.82em;
+  font-weight: 600;
+  flex: none;
+}
+.h5p-writeonmap .wom-chip-prog {
+  color: #4a5a68;
+}
+.h5p-writeonmap .wom-chip-counts {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1.5px solid #e8eef5;
+  border-radius: 0.5em;
+  overflow: hidden;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.h5p-writeonmap .wom-chip-ok {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #e8eef5;
+  border-radius: 0.5em;
+  background: #deceff66;
+  color: #134ea0;
+  padding: 0.05em 0.4em;
+}
+.h5p-writeonmap .wom-chip-no {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #e8eef5;
+  border-radius: 0.5em;
+  background: #ffb3b366;
+  color: #bf0000;
+  padding: 0.05em 0.4em;
+}
+.h5p-writeonmap .wom-chip:hover:not(:disabled) {
+  background: #dde6f0;
+}
+.h5p-writeonmap .wom-chip-active {
+  background: #fff;
+  color: #14497c;
+  font-weight: 600;
+  box-shadow: 0 -2px 0 #1f6fb5 inset;
+}
+.h5p-writeonmap .wom-chip-found {
+  background: #b3ffb7;
+  border-color: #5ba960;
+  color: #2e7d32;
+}
+.h5p-writeonmap .wom-chip-failed {
+  background: #ffd1d1;
+  border-color: #ff3838;
+  color: #aa1a1a;
+}
+.h5p-writeonmap .wom-chip:disabled {
+  cursor: default;
+}
+.h5p-writeonmap .wom-prompt {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.7em;
+  border-top-left-radius: 0;
+  background: #f5f7fa;
+  padding: 0.8em 1em;
+  margin: 0 0 0.6em;
+  min-height: 1.4em;
+}
+.h5p-writeonmap .wom-prompt-text:empty,
+.h5p-writeonmap .wom-result:empty {
+  display: none;
+}
+.h5p-writeonmap .wom-prompt-text {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #14497c;
+}
+.h5p-writeonmap .wom-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.5em;
+}
+.h5p-writeonmap .wom-map {
+  position: relative;
+  border: 1px solid #c5cdd6;
+  border-radius: 0.4em;
+  overflow: hidden;
+}
+.h5p-writeonmap .wom-map-inner {
+  position: relative;
+  width: 100%;
+}
+.h5p-writeonmap .wom-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.h5p-writeonmap .wom-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.h5p-writeonmap .wom-shape {
+  stroke-width: 3;
+  pointer-events: none;
+}
+.h5p-writeonmap circle.wom-shape.wom-correct {
+  fill: rgba(46, 125, 50, 0.85);
+  stroke: #2e7d32;
+}
+.h5p-writeonmap polyline.wom-shape.wom-correct {
+  fill: none;
+  stroke: #2e7d32;
+}
+.h5p-writeonmap polygon.wom-shape.wom-correct {
+  fill: rgba(46, 125, 50, 0.22);
+  stroke: #2e7d32;
+}
+.h5p-writeonmap circle.wom-shape.wom-solution {
+  fill: rgba(31, 111, 181, 0.75);
+  stroke: #1f6fb5;
+}
+.h5p-writeonmap polyline.wom-shape.wom-solution {
+  fill: none;
+  stroke: #1f6fb5;
+}
+.h5p-writeonmap polygon.wom-shape.wom-solution {
+  fill: rgba(31, 111, 181, 0.15);
+  stroke: #1f6fb5;
+}
+.h5p-writeonmap .wom-label-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.h5p-writeonmap .wom-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 1.05em;
+  font-weight: 600;
+  color: #1b2a38;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: -2px -2px 3px #fff, 2px -2px 3px #fff, -2px 2px 3px #fff,
+    2px 2px 3px #fff, 0 0 4px #fff, 0 0 5px #fff;
+}
+.h5p-writeonmap .wom-label-above {
+  transform: translate(-50%, -130%);
+}
+.h5p-writeonmap .wom-miss line {
+  stroke: #c62828;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.h5p-writeonmap .wom-miss {
+  animation: wom-fade 0.9s ease-out forwards;
+}
+@keyframes wom-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.h5p-writeonmap .wom-progress {
+  color: #4a5a68;
+  font-size: 0.95em;
+}
+.h5p-writeonmap .wom-feedback-correct {
+  color: #2e7d32;
+  font-weight: 600;
+}
+.h5p-writeonmap .wom-feedback-wrong {
+  color: #b34040;
+  font-weight: 600;
+}
+.h5p-writeonmap .wom-feedback-neutral {
+  color: #4a5a68;
+}
+.h5p-writeonmap .wom-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.6em;
+}
+.h5p-writeonmap .wom-button {
+  border: none;
+  border-radius: 0.5em;
+  background: #1f6fb5;
+  color: #fff;
+  font-size: 1em;
+  padding: 0.5em 1.4em;
+  cursor: pointer;
+}
+.h5p-writeonmap .wom-button:hover {
+  background: #185a93;
+}
+.h5p-writeonmap .wom-button:focus-visible {
+  outline: 3px solid #8fc1ec;
+  outline-offset: 2px;
+}
+.h5p-writeonmap .wom-result {
+  margin-top: 0;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #14497c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .h5p-writeonmap .wom-miss {
+    animation: none;
+  }
+}
+.h5p-writeonmap .wom-task-progress {
+  font-size: 0.92em;
+  color: #4a5a68;
+  margin: -0.2em 0 0.4em;
+}
+.h5p-writeonmap .wom-prompt p {
+  margin: 0;
+}
+.h5p-writeonmap .wom-chip-skip {
+  margin-left: 1.2em;
+  border-style: dashed;
+  border-radius: 0.7em;
+  color: #4a5a68;
+}
+.h5p-writeonmap .wom-chip-skip:hover {
+  background: #f1f4f7;
+}
+
+.h5p-writeonmap .wom-cursor-feedback {
+  position: absolute;
+  transform: translate(-50%, -130%);
+  padding: 0.25em 0.6em;
+  border-radius: 0.3em;
+  font-size: 0.85em;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  background: #eceff1;
+  border: 1px solid #cfd8dc;
+  color: #33414e;
+  animation: wom-cursor-fade 1.1s ease-out forwards;
+}
+.h5p-writeonmap .wom-cursor-feedback-correct {
+  color: #2e7d32;
+}
+.h5p-writeonmap .wom-cursor-feedback-wrong {
+  color: #c62828;
+}
+@keyframes wom-cursor-fade {
+  0% { opacity: 0; transform: translate(-50%, -100%); }
+  15% { opacity: 1; transform: translate(-50%, -130%); }
+  80% { opacity: 1; transform: translate(-50%, -130%); }
+  100% { opacity: 0; transform: translate(-50%, -150%); }
+}
+
+/* ---- Lohista-kukuta (PlaceOnMap) ---- */
+.h5p-writeonmap .wom-tray {
+  margin: 0.6em 0;
+  padding: 0.6em 0.7em;
+  background: #f5f7fa;
+  border: 1px solid #d6dee7;
+  border-radius: 0.6em;
+}
+.h5p-writeonmap .wom-tray-help {
+  font-size: 0.9em;
+  color: #4a5a68;
+  margin-bottom: 0.5em;
+}
+.h5p-writeonmap .wom-tray-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2em;
+}
+.h5p-writeonmap .wom-drag,
+.h5p-writeonmap .wom-drag-ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.8em;
+  padding: 0.2em 0.55em;
+  background: #ffffff;
+  border: 1px solid #777;
+  border-radius: 0.35em;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.h5p-writeonmap .wom-drag-ghost {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.h5p-writeonmap .wom-drag:active {
+  cursor: grabbing;
+}
+.h5p-writeonmap .wom-drag-ghost {
+  position: fixed;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.9;
+}
+.h5p-writeonmap .wom-placed {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.15em 0.45em;
+  min-height: 1.8em;
+  display: inline-flex;
+  align-items: center;
+  background: #dff3ff;
+  border: 2px solid #218de4;
+  border-radius: 0.35em;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.h5p-writeonmap .wom-placed-correct {
+  background: #fff;
+  border-color: #218de4;
+  color: #134ea0;
+  cursor: default;
+}
+.h5p-writeonmap .wom-placed-wrong {
+  background: #fff;
+  border-color: #d64a4a;
+  color: #bf0000;
+  cursor: default;
+}
+.h5p-writeonmap .wom-placed-solution {
+  border-color: #777;
+  border-style: solid;
+  background: #fff;
+  color: #1b2a38;
+  cursor: default;
+}
+.h5p-writeonmap .wom-shape.wom-zone {
+  fill: rgba(33, 141, 228, 0.10);
+  stroke: #218de4;
+  stroke-width: 2;
+}
+.h5p-writeonmap .wom-shape.wom-solution {
+  fill: rgba(33, 141, 228, 0.08);
+  stroke: #218de4;
+  stroke-width: 2;
+}
+.h5p-writeonmap .wom-button {
+  border: none;
+  border-radius: 0.5em;
+  font-size: 1em;
+  padding: 0.5em 1.4em;
+  cursor: pointer;
+}
+.h5p-writeonmap .wom-button-primary {
+  background: #1f6fb5;
+  color: #fff;
+}
+.h5p-writeonmap .wom-button-primary:hover {
+  background: #185a93;
+}
+.h5p-writeonmap .wom-button-secondary {
+  background: #e7ecf1;
+  color: #1b2a38;
+  border: 1px solid #c5cdd6;
+}
+.h5p-writeonmap .wom-button-secondary:hover {
+  background: #d8e1ea;
+}
+.h5p-writeonmap .wom-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-left: 1.2em;
+  align-self: center;
+}
+.h5p-writeonmap .wom-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 0.6em;
+}
+
+.h5p-writeonmap .wom-input-box {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+}
+.h5p-writeonmap .wom-input {
+  padding: 0.3em 0.5em;
+  border: 2px solid #1f6fb5;
+  border-radius: 0.5em;
+  font-size: 1em;
+  min-width: 6em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.h5p-writeonmap .wom-placed-input {
+  cursor: pointer;
+}
+
+.h5p-writeonmap .wom-shape.wom-zone-clickable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.h5p-writeonmap .wom-shape.wom-zone-clickable:hover {
+  fill: rgba(33, 141, 228, 0.22);
+}
+.h5p-writeonmap .wom-placed {
+  cursor: grab;
+}
+
+/* labelLayer on pointer-events:none — interaktiivsed lapsed vajavad auto */
+.h5p-writeonmap .wom-placed,
+.h5p-writeonmap .wom-input-box,
+.h5p-writeonmap .wom-input {
+  pointer-events: auto;
+}
+
+/* Input-režiimi klõpsu-püüdja */
+.h5p-writeonmap .wom-hit {
+  pointer-events: all;
+  cursor: pointer;
+}
+/* Jooned (polyline) ei tohi täitevärvi näidata */
+.h5p-writeonmap polyline.wom-shape.wom-zone,
+.h5p-writeonmap polyline.wom-shape.wom-zone-clickable {
+  fill: none;
+}
+
+/* ---- Ühenda-režiim (connect) ---- */
+.h5p-writeonmap .wom-connect-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1; /* joonte alla peituvad nimesildid (z-index 2) */
+}
+.h5p-writeonmap .wom-connect-line {
+  stroke-linecap: round;
+}
+/* Nimesildid joonte kohal, et jooneotsad peituksid sildi alla */
+.h5p-writeonmap .wom-connect-label {
+  position: relative;
+  z-index: 2;
+}
+/* Marker = DrawOnMapi käänupunkti stiil: valge täidis, värviline ääris */
+.h5p-writeonmap .wom-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #deceff33;
+  border: 2px solid #218de4;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  z-index: 6;
+}
+.h5p-writeonmap .wom-marker-correct {
+  background-color: #deceff33;
+  border-color: #218de4;
+}
+.h5p-writeonmap .wom-marker-wrong {
+  background-color: #ff383833;
+  border-color: #ff3838;
+}
+.h5p-writeonmap .wom-connect-label.wom-connected {
+  border-color: #218de4;
+  background: #eaf4fc;
+}
+.h5p-writeonmap .wom-connect-label.wom-placed-correct {
+  border: 2px solid #218de4;
+  background: #fff;
+  color: #134ea0;
+}
+.h5p-writeonmap .wom-connect-label.wom-placed-wrong {
+  border: 2px solid #d64a4a;
+  background: #fff;
+  color: #bf0000;
+}
+
+.h5p-writeonmap .wom-placed-halo {
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-height: 0;
+  color: #1b2a38;
+  font-weight: 600;
+  text-shadow: -2px -2px 3px #fff, 2px -2px 3px #fff, -2px 2px 3px #fff,
+    2px 2px 3px #fff, 0 0 4px #fff, 0 0 5px #fff;
+}
+.h5p-writeonmap .wom-placed-halo.wom-placed-correct {
+  color: #134ea0;
+  background: transparent;
+  border: none;
+}
+.h5p-writeonmap .wom-placed-halo.wom-placed-wrong {
+  color: #bf0000;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+}
+
+/* Pilt-vastusevariandid */
+.h5p-writeonmap .wom-drag-img {
+  display: block;
+  max-height: 2.6em;
+  max-width: 8em;
+  width: auto;
+  height: auto;
+}
+.h5p-writeonmap .wom-drag-ghost .wom-drag-img { max-height: 2.6em; }
+.h5p-writeonmap .wom-placed-img {
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-height: 0;
+  box-shadow: none;
+}
+.h5p-writeonmap .wom-placed-img.wom-img-box {
+  background: #fff;
+  border: 2px solid #777;
+  border-radius: 0.35em;
+  padding: 0.2em;
+}
+.h5p-writeonmap .wom-placed-img.wom-img-box.wom-placed-correct {
+  border-color: #218de4;
+}
+.h5p-writeonmap .wom-placed-img.wom-img-box.wom-placed-wrong {
+  border-color: #d64a4a;
+}
+.h5p-writeonmap .wom-placed-img.wom-img-halo.wom-placed-correct img {
+  filter: drop-shadow(0 0 2px #134ea0) drop-shadow(0 0 3px #134ea0);
+}
+.h5p-writeonmap .wom-placed-img.wom-img-halo.wom-placed-wrong img {
+  filter: drop-shadow(0 0 2px #bf0000) drop-shadow(0 0 3px #bf0000);
+}
+.h5p-writeonmap .wom-placed-img.wom-img-halo img {
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)
+    drop-shadow(0 0 3px #fff);
+}

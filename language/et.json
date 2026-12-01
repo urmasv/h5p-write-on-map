@@ -1,0 +1,289 @@
+{
+  "semantics": [
+    {
+      "label": "Taustapilt (kaart)",
+      "description": "Kaart või pilt, mida kõik ülesanded jagavad."
+    },
+    {
+      "label": "Taustapildi kuvamine",
+      "fields": [
+        {
+          "label": "Pildi laius",
+          "description": "Kui laialt taustapilti vastaja alal kuvatakse.",
+          "options": [
+            {
+              "label": "Täislaius (100%)"
+            },
+            {
+              "label": "Protsent tööala laiusest"
+            },
+            {
+              "label": "Fikseeritud laius pikslites"
+            }
+          ]
+        },
+        {
+          "label": "Laius (% tööalast)",
+          "description": "Kasutatakse, kui laiusrežiim on „Protsent tööala laiusest\"."
+        },
+        {
+          "label": "Laius (pikslites)",
+          "description": "Kasutatakse, kui laiusrežiim on „Fikseeritud laius pikslites\"."
+        },
+        {
+          "label": "Lisa vertikaalne kerimisala",
+          "description": "Piira pildi kõrgust ja luba vastajal vertikaalselt kerida."
+        },
+        {
+          "label": "Kerimisala kõrgus (pikslites)",
+          "description": "Suurim nähtav kõrgus, kui vertikaalne kerimine on sees."
+        }
+      ]
+    },
+    {
+      "label": "Sissejuhatus",
+      "description": "Valikuline sissejuhatus, mida kuvatakse kõigi ülesannete kohal."
+    },
+    {
+      "label": "Ülesanded",
+      "entity": "ülesanne",
+      "field": {
+        "label": "Ülesanne",
+        "fields": [
+          {
+            "label": "Töökorraldus",
+            "description": "Kuvatakse vastajale, kui see ülesanne on aktiivne, nt „Leia kõik kolm järve\"."
+          },
+          {
+            "label": "Lisa objektide loend",
+            "description": "Lisab töökorraldusele automaatselt selle ülesande objektide nimed (komadega eraldatult). Peidetud objekte ei loetleta."
+          },
+          {
+            "label": "Kujundi lahus olevad osad on üks tervik, üks objekt",
+            "description": "Kõik selle ülesande kujundid (osad) loetakse üheks objektiks (nt mitmest lahus osast koosnev riik)."
+          },
+          {
+            "label": "Näita kukutusalasid (objektide kontuure) kaardil",
+            "description": "Kui sees, kuvatakse selle ülesande objektide kontuurid vastajale kukutusaladena. Vaikimisi väljas."
+          },
+          {
+            "label": "Objektitüüp",
+            "options": [
+              {
+                "label": "Punktid"
+              },
+              {
+                "label": "Jooned"
+              },
+              {
+                "label": "Polügoonid"
+              }
+            ]
+          },
+          {
+            "label": "Objektid",
+            "description": "Märgi üks või mitu valitud tüüpi objekti. Vastaja peab kõik üles leidma."
+          },
+          {
+            "label": "Lisatekstid (eksitajad)",
+            "description": "Täiendavad lohistatavad tekstisildid (üks rea kohta), mis ei kuulu ühegi objekti juurde. Kasutatakse lohistamise režiimis."
+          },
+          {
+            "label": "Lisapildid (segajad)",
+            "description": "Objektidega mitteseotud pildid vastusevariantide segamiseks (Lohista/Ühenda). Vajuta „Lisa segav pilt\", laadi pilt üles või sisesta URL, määra laius. Kirje eemaldamiseks kasuta selle juures olevat eemaldusnuppu.",
+            "entity": "segav pilt",
+            "field": {
+              "label": "Segav pilt",
+              "fields": [
+                {
+                  "label": "Pilt (laadi üles)"
+                },
+                {
+                  "label": "või pildi URL"
+                },
+                {
+                  "label": "Laius"
+                },
+                {
+                  "label": "Ühik",
+                  "options": [
+                    {
+                      "label": "%"
+                    },
+                    {
+                      "label": "px"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "label": "Objektide pildid (hallatud automaatselt)",
+            "field": {
+              "label": "Pilt"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Käitumisseaded",
+      "fields": [
+        {
+          "label": "Liikumine ülesannete vahel",
+          "description": "„Vaba järjekord\" lubab vastata ülesannetele suvalises järjekorras; „Fikseeritud\" sunnib esimesest viimaseni.",
+          "options": [
+            {
+              "label": "Vaba järjekord"
+            },
+            {
+              "label": "Fikseeritud järjekord (esimesest viimaseni)"
+            }
+          ]
+        },
+        {
+          "label": "Kaardiala kursor",
+          "description": "Hiirekursor kaardi kohal vastamise ajal.",
+          "options": [
+            {
+              "label": "Nool (tavaline)"
+            },
+            {
+              "label": "Sihik"
+            }
+          ]
+        },
+        {
+          "label": "Lohistatavate siltide asukoht",
+          "options": [
+            {
+              "label": "Kaardi kohal"
+            },
+            {
+              "label": "Kaardi all"
+            }
+          ]
+        },
+        {
+          "label": "Kukutamise tolerants",
+          "description": "Lubatud kaugus punktist või joonest, % pildi laiusest."
+        },
+        {
+          "label": "Luba nupp „Proovi uuesti\""
+        },
+        {
+          "label": "Luba nupp „Õige lahendus\""
+        },
+        {
+          "label": "„Õige lahendus\" korral kuva",
+          "description": "Mida vastajale lahenduse kuvamisel näidatakse.",
+          "options": [
+            {
+              "label": "Objektid ja kohanimed"
+            },
+            {
+              "label": "Ainult objektid (punktid, jooned, polügoonid)"
+            },
+            {
+              "label": "Ainult kohanimed"
+            }
+          ]
+        },
+        {
+          "label": "Tulemuste kuvamine kaardil pärast kontrollimist",
+          "description": "Kas vastaja näeb kõigi ülesannete vastuseid kaardil korraga või iga ülesande vastuseid eraldi.",
+          "options": [
+            {
+              "label": "Iga ülesande vastuseid eraldi (saab sakkide vahel liikuda)"
+            },
+            {
+              "label": "Kõikide ülesannete vastuseid koos kaardil"
+            }
+          ]
+        },
+        {
+          "label": "Ülesannete kontrollimine",
+          "description": "Kas õpilane saab kontrollida kõiki ülesandeid korraga või ülesande kaupa.",
+          "options": [
+            {
+              "label": "Kõik ülesanded korraga"
+            },
+            {
+              "label": "Ülesande kaupa"
+            }
+          ]
+        },
+        {
+          "label": "Ülesande kujundite lahus osad on üks objekt",
+          "description": "Kui „jah\", saab iga ülesande juures märkida, et selle kõik kujundid moodustavad ühe objekti (nt Malaisia kaks lahus asuvat osa ühe riigina)."
+        },
+        {
+          "label": "Luba kohustuslikud objektid",
+          "description": "„Jah\": iga objekti juures saab määrata, kas see on kohustuslik. Kohustuslik objekt annab punkti; õige mittekohustuslik annab lisapunkti (100% = kohustuslikud + õiged mittekohustuslikud)."
+        },
+        {
+          "label": "Siltide (nimede) kuvamise viis kaardil",
+          "description": "„Otse kaardil\" (hägusa kraega tekst) sobib kartograafilisele alusele; „Tekstikastis\" sobib matemaatikale, joonistele ja graafikutele.",
+          "options": [
+            {
+              "label": "Otse kaardil (hägusa kraega)"
+            },
+            {
+              "label": "Tekstikastis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Kasutajaliidese tekstid",
+      "fields": [
+        {
+          "label": "Ülesande silt",
+          "default": "Ülesanne @num"
+        },
+        {
+          "label": "Nupp „Kontrolli\"",
+          "default": "Kontrolli"
+        },
+        {
+          "label": "Nupp „Proovi uuesti\"",
+          "default": "Proovi uuesti"
+        },
+        {
+          "label": "Nupp „Õige lahendus\"",
+          "default": "Õige lahendus"
+        },
+        {
+          "label": "Nupp „Minu vastus\"",
+          "default": "Minu vastus"
+        },
+        {
+          "label": "Tulemuse tekst",
+          "default": "Said @score punkti @total-st."
+        },
+        {
+          "label": "Lohistamise juhis",
+          "default": "Lohista sildid kaardil õigetesse kohtadesse."
+        },
+        {
+          "label": "Kirjuta-režiimi juhis",
+          "default": "Klõpsa kaardil kukutusalal ja kirjuta nimi."
+        },
+        {
+          "label": "Ühenda-režiimi juhis",
+          "default": "Lohista igalt sildilt, et paigutada selle marker kaardile."
+        },
+        {
+          "label": "Tühjenda-nupp",
+          "default": "Tühjenda"
+        },
+        {
+          "label": "Teade, kui ülesandeid pole",
+          "default": "Ühtegi ülesannet pole määratud."
+        }
+      ]
+    }
+  ]
+}

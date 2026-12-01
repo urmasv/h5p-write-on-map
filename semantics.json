@@ -1,0 +1,520 @@
+[
+  {
+    "name": "background",
+    "type": "image",
+    "label": "Background image (map)",
+    "importance": "high",
+    "description": "A map or image shared by all tasks."
+  },
+  {
+    "name": "imageDisplay",
+    "type": "group",
+    "label": "Background image display",
+    "importance": "low",
+    "fields": [
+      {
+        "name": "widthMode",
+        "type": "select",
+        "label": "Image width",
+        "description": "How wide the background image is shown in the player area.",
+        "options": [
+          {
+            "value": "full",
+            "label": "Full width (100%)"
+          },
+          {
+            "value": "percent",
+            "label": "Percent of the work area width"
+          },
+          {
+            "value": "pixels",
+            "label": "Fixed width in pixels"
+          }
+        ],
+        "default": "full"
+      },
+      {
+        "name": "widthPercent",
+        "type": "number",
+        "label": "Width (% of work area)",
+        "description": "Used when the width mode is \"Percent of the work area width\".",
+        "default": 60,
+        "min": 10,
+        "max": 100,
+        "optional": true,
+        "widget": "mapConditional",
+        "condition": {
+          "field": "widthMode",
+          "equals": "percent"
+        }
+      },
+      {
+        "name": "widthPixels",
+        "type": "number",
+        "label": "Width (pixels)",
+        "description": "Used when the width mode is \"Fixed width in pixels\".",
+        "default": 800,
+        "min": 100,
+        "max": 4000,
+        "optional": true,
+        "widget": "mapConditional",
+        "condition": {
+          "field": "widthMode",
+          "equals": "pixels"
+        }
+      },
+      {
+        "name": "verticalScroll",
+        "type": "boolean",
+        "label": "Add a vertical scroll area",
+        "description": "Limit the image height and let the learner scroll vertically.",
+        "default": false
+      },
+      {
+        "name": "scrollHeight",
+        "type": "number",
+        "label": "Scroll area height (pixels)",
+        "description": "Maximum visible height when vertical scrolling is on.",
+        "default": 500,
+        "min": 100,
+        "max": 3000,
+        "optional": true
+      }
+    ]
+  },
+  {
+    "name": "taskDescription",
+    "type": "text",
+    "widget": "html",
+    "label": "Introduction",
+    "importance": "medium",
+    "optional": true,
+    "tags": [
+      "strong",
+      "em",
+      "u",
+      "a",
+      "ul",
+      "ol",
+      "p",
+      "br"
+    ],
+    "description": "Optional introduction shown above all tasks."
+  },
+  {
+    "name": "tasks",
+    "type": "list",
+    "label": "Tasks",
+    "importance": "high",
+    "entity": "task",
+    "min": 1,
+    "field": {
+      "name": "task",
+      "type": "group",
+      "label": "Task",
+      "importance": "high",
+      "fields": [
+        {
+          "name": "instruction",
+          "type": "text",
+          "widget": "html",
+          "label": "Instruction",
+          "importance": "high",
+          "tags": [
+            "strong",
+            "em",
+            "u",
+            "a",
+            "ul",
+            "ol",
+            "p",
+            "br"
+          ],
+          "description": "Shown to the learner when this task is active, e.g. \"Find all three lakes\"."
+        },
+        {
+          "name": "appendObjectList",
+          "type": "boolean",
+          "label": "Append the object list",
+          "description": "Automatically appends this task’s object names (comma-separated) to the instruction. Hidden objects are not listed.",
+          "default": false
+        },
+        {
+          "name": "singleObject",
+          "type": "boolean",
+          "default": false,
+          "widget": "mapConditional",
+          "condition": {
+            "scope": "global",
+            "field": "partsAsOne",
+            "equals": true
+          },
+          "label": "A shape’s separate parts form one whole, one object",
+          "description": "All shapes (parts) in this task count as one object (e.g. a country made of several separate parts)."
+        },
+        {
+          "name": "showDropZones",
+          "type": "boolean",
+          "default": false,
+          "label": "Show drop zones (object outlines) on the map",
+          "description": "When on, this task’s object outlines are shown to the learner as drop zones. Off by default."
+        },
+        {
+          "name": "objectType",
+          "type": "select",
+          "label": "Object type",
+          "importance": "high",
+          "options": [
+            {
+              "value": "point",
+              "label": "Points"
+            },
+            {
+              "value": "line",
+              "label": "Lines"
+            },
+            {
+              "value": "polygon",
+              "label": "Polygons"
+            }
+          ],
+          "default": "point"
+        },
+        {
+          "name": "objects",
+          "type": "text",
+          "widget": "mapAnnotation",
+          "label": "Objects",
+          "importance": "high",
+          "optional": true,
+          "description": "Mark one or more objects of the chosen type. The learner must find them all."
+        },
+        {
+          "name": "extraOptions",
+          "type": "text",
+          "widget": "textarea",
+          "optional": true,
+          "label": "Extra texts (distractors)",
+          "description": "Additional draggable text labels (one per line) not tied to any object. Used in drag mode."
+        },
+        {
+          "name": "extraImages",
+          "type": "list",
+          "optional": true,
+          "min": 0,
+          "label": "Extra images (distractors)",
+          "description": "Images not tied to any object, for distractor answer options (Drag/Connect). Click \"Add distractor image\", upload an image or enter a URL, set the width. Use the item’s remove button to delete it.",
+          "field": {
+            "type": "group",
+            "label": "Distractor image",
+            "expanded": true,
+            "fields": [
+              {
+                "name": "image",
+                "type": "image",
+                "label": "Image (upload)",
+                "optional": true
+              },
+              {
+                "name": "url",
+                "type": "text",
+                "label": "or image URL",
+                "optional": true
+              },
+              {
+                "name": "width",
+                "type": "number",
+                "label": "Width",
+                "default": 15,
+                "optional": true,
+                "min": 1
+              },
+              {
+                "name": "unit",
+                "type": "select",
+                "label": "Unit",
+                "default": "percent",
+                "options": [
+                  {
+                    "value": "percent",
+                    "label": "%"
+                  },
+                  {
+                    "value": "px",
+                    "label": "px"
+                  }
+                ]
+              }
+            ]
+          },
+          "entity": "distractor image"
+        },
+        {
+          "name": "objectImages",
+          "type": "list",
+          "optional": true,
+          "min": 0,
+          "label": "Object images (managed automatically)",
+          "importance": "low",
+          "field": {
+            "name": "image",
+            "type": "image",
+            "label": "Image"
+          }
+        }
+      ],
+      "expanded": false
+    }
+  },
+  {
+    "name": "behaviour",
+    "type": "group",
+    "label": "Behavioural settings",
+    "importance": "low",
+    "fields": [
+      {
+        "name": "navigation",
+        "type": "select",
+        "label": "Navigation between tasks",
+        "description": "\"Free order\" lets tasks be answered in any order; \"Fixed\" forces first to last.",
+        "options": [
+          {
+            "value": "free",
+            "label": "Free order"
+          },
+          {
+            "value": "fixed",
+            "label": "Fixed order (first to last)"
+          }
+        ],
+        "default": "free"
+      },
+      {
+        "name": "mapCursor",
+        "type": "select",
+        "label": "Map area cursor",
+        "description": "Mouse cursor over the map while answering.",
+        "options": [
+          {
+            "value": "arrow",
+            "label": "Arrow (default)"
+          },
+          {
+            "value": "crosshair",
+            "label": "Crosshair"
+          }
+        ],
+        "default": "arrow"
+      },
+      {
+        "name": "labelsPosition",
+        "type": "select",
+        "default": "below",
+        "label": "Position of the draggable labels",
+        "options": [
+          {
+            "value": "above",
+            "label": "Above the map"
+          },
+          {
+            "value": "below",
+            "label": "Below the map"
+          }
+        ]
+      },
+      {
+        "name": "tolerance",
+        "type": "number",
+        "label": "Drop tolerance",
+        "description": "Allowed distance from the point or line, as % of image width.",
+        "default": 3,
+        "min": 0.5,
+        "max": 20,
+        "decimals": 1
+      },
+      {
+        "name": "enableRetry",
+        "type": "boolean",
+        "label": "Enable the \"Retry\" button",
+        "default": true
+      },
+      {
+        "name": "enableSolutionsButton",
+        "type": "boolean",
+        "label": "Enable the \"Correct solution\" button",
+        "default": true
+      },
+      {
+        "name": "solutionShows",
+        "type": "select",
+        "label": "On \"Correct solution\", show",
+        "description": "What is shown to the learner when the solution is displayed.",
+        "options": [
+          {
+            "value": "both",
+            "label": "Objects and place names"
+          },
+          {
+            "value": "objects",
+            "label": "Objects only (points, lines, polygons)"
+          },
+          {
+            "value": "names",
+            "label": "Place names only"
+          }
+        ],
+        "default": "both"
+      },
+      {
+        "name": "resultsDisplay",
+        "type": "select",
+        "default": "combined",
+        "label": "Showing results on the map after checking",
+        "description": "Whether the learner sees all tasks’ answers on the map at once, or each task’s answers separately.",
+        "options": [
+          {
+            "value": "separate",
+            "label": "Each task’s answers separately (tabs can be switched)"
+          },
+          {
+            "value": "combined",
+            "label": "All tasks’ answers together on the map"
+          }
+        ]
+      },
+      {
+        "name": "checkMode",
+        "type": "select",
+        "default": "all",
+        "label": "Checking of tasks",
+        "description": "Whether the learner checks all tasks at once or one task at a time.",
+        "options": [
+          {
+            "value": "all",
+            "label": "All tasks at once"
+          },
+          {
+            "value": "perTask",
+            "label": "One task at a time"
+          }
+        ]
+      },
+      {
+        "name": "partsAsOne",
+        "type": "boolean",
+        "default": false,
+        "label": "A task’s separate shape parts are one object",
+        "description": "When \"yes\", each task can be marked so that all its shapes form one object (e.g. the two separate parts of Malaysia as one country)."
+      },
+      {
+        "name": "allowMandatory",
+        "type": "boolean",
+        "default": false,
+        "label": "Allow mandatory objects",
+        "description": "\"Yes\": each object can be set as mandatory. A mandatory object gives a point; a correct non-mandatory one gives a bonus point (100% = mandatory + correct non-mandatory)."
+      },
+      {
+        "name": "labelStyle",
+        "type": "select",
+        "default": "box",
+        "label": "How labels (names) are shown on the map",
+        "description": "\"Directly on the map\" (text with a soft halo) suits a cartographic base; \"In a text box\" suits mathematics, diagrams and charts.",
+        "options": [
+          {
+            "value": "halo",
+            "label": "Directly on the map (soft halo)"
+          },
+          {
+            "value": "box",
+            "label": "In a text box"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "l10n",
+    "type": "group",
+    "label": "User interface texts",
+    "common": true,
+    "fields": [
+      {
+        "name": "taskLabel",
+        "type": "text",
+        "label": "Task label",
+        "widget": "hmaText",
+        "default": "Task @num"
+      },
+      {
+        "name": "check",
+        "type": "text",
+        "label": "\"Check\" button",
+        "widget": "hmaText",
+        "default": "Check"
+      },
+      {
+        "name": "retry",
+        "type": "text",
+        "label": "\"Retry\" button",
+        "widget": "hmaText",
+        "default": "Retry"
+      },
+      {
+        "name": "showSolution",
+        "type": "text",
+        "label": "\"Correct solution\" button",
+        "widget": "hmaText",
+        "default": "Correct solution"
+      },
+      {
+        "name": "viewAnswer",
+        "type": "text",
+        "widget": "hmaText",
+        "label": "\"My answer\" button",
+        "default": "My answer"
+      },
+      {
+        "name": "result",
+        "type": "text",
+        "label": "Result text",
+        "widget": "hmaText",
+        "default": "You got @score of @total points."
+      },
+      {
+        "name": "trayHelp",
+        "type": "text",
+        "label": "Drag hint",
+        "widget": "hmaText",
+        "default": "Drag the labels to the correct places on the map."
+      },
+      {
+        "name": "inputHelp",
+        "type": "text",
+        "label": "Write mode hint",
+        "widget": "hmaText",
+        "default": "Click a drop zone on the map and type the name."
+      },
+      {
+        "name": "connectHelp",
+        "type": "text",
+        "widget": "hmaText",
+        "label": "Connect mode hint",
+        "default": "Drag from each label to place its marker on the map."
+      },
+      {
+        "name": "clear",
+        "type": "text",
+        "label": "Clear button",
+        "widget": "hmaText",
+        "default": "Clear"
+      },
+      {
+        "name": "noObjects",
+        "type": "text",
+        "label": "Message when there are no tasks",
+        "widget": "hmaText",
+        "default": "No tasks have been defined."
+      }
+    ]
+  }
+]
